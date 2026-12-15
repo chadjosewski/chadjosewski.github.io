@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributor activity · chadjosewski</title>
+  <meta name="description" content="Weekly commits across Chad Josewski's GitHub repositories.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow"><a href="https://github.com/chadjosewski">github.com/chadjosewski</a></p>
+    <h1>Contributor activity</h1>
+    <p id="summary" class="lead">Loading…</p>
+  </header>
+
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="toolbar">
+      <h2 id="chart-title">Commits per week</h2>
+      <div class="range" role="group" aria-label="Time range">
+        <button type="button" data-weeks="13">3 months</button>
+        <button type="button" data-weeks="26">6 months</button>
+        <button type="button" data-weeks="52" aria-pressed="true">12 months</button>
+        <button type="button" data-weeks="0">All time</button>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div id="tooltip" class="tooltip" role="status" hidden></div>
+    <p class="hint">Select a repository below to show or hide it.</p>
+    <ul id="legend" class="legend"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="repos-title">
+    <h2 id="repos-title">Repositories</h2>
+    <table id="repos">
+      <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col" class="num">Commits in range</th><th scope="col" class="num">All time</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="people-title">
+    <h2 id="people-title">Contributors</h2>
+    <table id="people">
+      <thead><tr><th scope="col">Contributor</th><th scope="col" class="num">Public commits</th><th scope="col" class="num">Private commits</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p id="method"></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
