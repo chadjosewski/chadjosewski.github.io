@@ -1,0 +1,4 @@
+# Built by scripts/build.py on every run
+site/data.json
+site/activity-*.svg
+__pycache__/

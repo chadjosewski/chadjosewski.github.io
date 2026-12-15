@@ -1,0 +1,47 @@
+name: Build contributor activity
+
+on:
+  schedule:
+    - cron: "23 7 * * *" # daily, 07:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Collect commit statistics
+        env:
+          # ORG_READ_TOKEN: fine-grained token owned by the organization, all repositories,
+          # "Metadata: read". Without it only public repositories are counted.
+          GH_TOKEN: ${{ secrets.ORG_READ_TOKEN || github.token }}
+          ORG: ${{ github.repository_owner }}
+        run: python scripts/build.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
