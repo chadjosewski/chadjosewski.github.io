@@ -13,7 +13,8 @@ runs `scripts/build.py`, which:
 2. reads each repository's contributor statistics from the GitHub REST API: commits on the
    default branch, without merge commits or empty commits;
 3. writes `site/data.json` for the interactive page and `site/activity-light.svg` /
-   `site/activity-dark.svg` for the Overview page;
+   `site/activity-dark.svg` for the Overview page, and adds a per-build version to the
+   page's `app.js` and `style.css` links so browsers never pair a new page with an old script;
 4. publishes `site/` to GitHub Pages.
 
 Nothing generated is committed: every run rebuilds from the API.

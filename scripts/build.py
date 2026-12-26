@@ -131,9 +131,23 @@ def main():
     (SITE / "data.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     for theme in ("light", "dark"):
         (SITE / f"activity-{theme}.svg").write_text(svg(data, theme), encoding="utf-8")
+    stamp_assets()
     total = sum(sum(s["commits"]) for s in series)
     print(f"{len(series)} series, {len(weeks)} weeks, {total} commits, "
           f"{counted_private} private repositories combined, {len(skipped)} skipped")
+
+
+def stamp_assets():
+    """Version the page's script and stylesheet URLs so browsers fetch new copies.
+
+    GitHub Pages serves files with a 10-minute cache, so after a deploy a browser can
+    pair the new index.html with an old app.js. A per-build query string prevents that.
+    """
+    version = (os.environ.get("GITHUB_SHA") or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S"))[:12]
+    page = SITE / "index.html"
+    html = page.read_text(encoding="utf-8")
+    html = re.sub(r'(src|href)="(app\.js|style\.css)(\?v=[^"]*)?"', rf'\1="\2?v={version}"', html)
+    page.write_text(html, encoding="utf-8")
 
 
 PALETTE = {
