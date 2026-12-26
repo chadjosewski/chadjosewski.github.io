@@ -21,16 +21,30 @@
   let span = 52;
 
   const legend = $('#legend');
+  const toggleAll = $('#toggle-all');
+  const legendButtons = [];
+  function syncToggleAll() {
+    toggleAll.textContent = data.series.some((s) => s.on) ? 'Clear all' : 'Show all';
+  }
   data.series.forEach((s) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-pressed', 'true');
     b.innerHTML = `<span class="swatch" style="background:${s.color}"></span>${esc(s.name)}`;
-    b.onclick = () => { s.on = !s.on; b.setAttribute('aria-pressed', String(s.on)); render(); };
+    b.onclick = () => { s.on = !s.on; b.setAttribute('aria-pressed', String(s.on)); syncToggleAll(); render(); };
+    legendButtons.push(b);
     li.append(b);
     legend.append(li);
   });
+
+  toggleAll.onclick = () => {
+    const on = !data.series.some((s) => s.on);
+    data.series.forEach((s) => { s.on = on; });
+    legendButtons.forEach((b) => b.setAttribute('aria-pressed', String(on)));
+    syncToggleAll();
+    render();
+  };
 
   document.querySelectorAll('.range button').forEach((b) => {
     b.onclick = () => {
