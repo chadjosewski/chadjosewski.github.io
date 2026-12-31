@@ -31,6 +31,9 @@ PRIVATE = "Private repositories"
 OTHER = "Other public repositories"
 TOP = 6  # public repositories shown by name in the Overview image
 WEEK = 7 * 24 * 3600
+# Repositories left out of the page and the images: a mirror of an outside project and a
+# retired first attempt, neither of which is the organization's own ongoing work.
+EXCLUDE = {"IfcOpenShell", "mp1-bonsai-help-chatbot"}
 
 
 def request(url):
@@ -72,7 +75,8 @@ def contributor_stats(full_name):
 
 
 def main():
-    repos = [r for r in paged(f"/orgs/{ORG}/repos?type=all&per_page=100") if not r["fork"]]
+    repos = [r for r in paged(f"/orgs/{ORG}/repos?type=all&per_page=100")
+             if not r["fork"] and r["name"] not in EXCLUDE]
     weekly = {}         # series name -> {week: commits}
     people = {}         # login -> {"public": n, "private": n, "bot": bool}
     meta = {}           # public repo name -> details
