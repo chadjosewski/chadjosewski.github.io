@@ -9,7 +9,8 @@ an image that links here.
 A scheduled workflow (`.github/workflows/build.yml`, daily and on every push to `main`)
 runs `scripts/build.py`, which:
 
-1. lists the organization's repositories, leaving out forks;
+1. lists the organization's repositories, leaving out forks and the repositories named in
+   `EXCLUDE` in `scripts/build.py` (IfcOpenShell and mp1-bonsai-help-chatbot);
 2. reads each repository's contributor statistics from the GitHub REST API: commits on the
    default branch, without merge commits or empty commits;
 3. writes `site/data.json` for the interactive page and `site/activity-light.svg` /
